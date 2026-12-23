@@ -3,20 +3,32 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from 'react';
 import { Animated, StyleSheet, useWindowDimensions } from 'react-native';
 
-import { isAnniversaryActive } from '@/constants/anniversary';
+import { getSeason } from '@/constants/seasons';
 import { Palette } from '@/constants/theme';
 
 // Abertura comemorativa dos 69 anos da SIBB (1957–2026). Desliga sozinha
 // depois de 31/12/2026 (constants/anniversary.ts): aí só esconde o splash
 // nativo. Para voltar à foto da fachada, restaure a versão anterior deste
 // arquivo (git log) e a cor do expo-splash-screen no app.json.
-const SPLASH_TALL = require('@/assets/images/splash-69-1440x3120.png');
-const SPLASH_16_9 = require('@/assets/images/splash-69-1080x1920.png');
+// Agora vale para as temporadas (69 anos / Natal), ver constants/seasons.ts.
+const SPLASHES = {
+  aniversario: {
+    tall: require('@/assets/images/splash-69-1440x3120.png'),
+    wide: require('@/assets/images/splash-69-1080x1920.png'),
+    label: 'Bíblia SIBB — 69 anos',
+  },
+  natal: {
+    tall: require('@/assets/images/splash-natal-1440x3120.jpg'),
+    wide: require('@/assets/images/splash-natal-1080x1920.jpg'),
+    label: 'Bíblia SIBB — Feliz Natal',
+  },
+} as const;
 
 const BACKGROUND = Palette.navy800;
 
 export function ChurchSplash() {
-  return isAnniversaryActive() ? <AnniversarySplash /> : <HideNativeSplash />;
+  const season = getSeason();
+  return season ? <AnniversarySplash art={SPLASHES[season]} /> : <HideNativeSplash />;
 }
 
 function HideNativeSplash() {
@@ -26,7 +38,7 @@ function HideNativeSplash() {
   return null;
 }
 
-function AnniversarySplash() {
+function AnniversarySplash({ art }: { art: (typeof SPLASHES)[keyof typeof SPLASHES] }) {
   const { width, height } = useWindowDimensions();
   const [opacity] = useState(() => new Animated.Value(1));
   const [ready, setReady] = useState(false);
@@ -71,11 +83,11 @@ function AnniversarySplash() {
   const ratio = height / Math.max(width, 1);
   // Celulares atuais (~19.5:9) usam a arte alta; 16:9 usa a outra.
   // Tablets / paisagem mostram a arte inteira, sem cortar textos.
-  const source = ratio >= 1.9 ? SPLASH_TALL : SPLASH_16_9;
+  const source = ratio >= 1.9 ? art.tall : art.wide;
   const contentFit = ratio >= 1.5 ? 'cover' : 'contain';
 
   return (
-    <Animated.View style={[styles.overlay, { opacity }]} accessibilityLabel="Bíblia SIBB — 69 anos">
+    <Animated.View style={[styles.overlay, { opacity }]} accessibilityLabel={art.label}>
       <Image
         source={source}
         style={StyleSheet.absoluteFill}

@@ -17,7 +17,8 @@ import { Text } from '@/components/accessible-text';
 import { TextSizeControls } from '@/components/text-size-controls';
 import { ThemeToggleButton } from '@/components/theme-toggle-button';
 import { BrandFonts, Gradients, MaxContentWidth, Palette, Radii, Spacing, type ThemeColors } from '@/constants/theme';
-import { isAnniversaryActive } from '@/constants/anniversary';
+import { ChristmasSeal } from '@/components/christmas';
+import { getSeason } from '@/constants/seasons';
 import { useAdsConsent } from '@/contexts/ads-consent';
 import { useThemePreference } from '@/contexts/theme-preference';
 import { useTheme } from '@/hooks/use-theme';
@@ -81,7 +82,8 @@ export default function HomeScreen() {
             <Text style={styles.title}>
               BÍBLIA <Text style={styles.titleGold}>SIBB</Text>
             </Text>
-            {isAnniversaryActive() ? <Anniversary69Seal /> : null}
+            {getSeason() === 'aniversario' ? <Anniversary69Seal /> : null}
+            {getSeason() === 'natal' ? <ChristmasSeal /> : null}
           </View>
 
           <View style={styles.card}>

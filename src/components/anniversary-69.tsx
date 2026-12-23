@@ -77,12 +77,20 @@ export function Anniversary69Banner() {
 }
 
 // Versículo tema no topo do leitor.
-export function ThemeVerseCard({ text, reference }: { text: string; reference: string }) {
+export function ThemeVerseCard({
+  text,
+  reference,
+  kicker = 'VERSÍCULO TEMA · 69 ANOS',
+}: {
+  text: string;
+  reference: string;
+  kicker?: string;
+}) {
   const theme = useTheme();
   return (
     <View
       style={[styles.verseCard, { backgroundColor: theme.backgroundElement, borderColor: theme.outline }]}>
-      <Text style={[styles.verseKicker, { color: theme.highlightText }]}>VERSÍCULO TEMA · 69 ANOS</Text>
+      <Text style={[styles.verseKicker, { color: theme.highlightText }]}>{kicker}</Text>
       <Text style={[styles.verseText, { color: theme.text }]}>“{text}”</Text>
       <Text style={[styles.verseRef, { color: theme.chapterNumber }]}>{reference}</Text>
     </View>

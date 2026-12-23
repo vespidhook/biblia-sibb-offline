@@ -20,7 +20,9 @@ import { SHARE_FOOTER } from '@/constants/share';
 import { Radii, BrandFonts, BottomTabInset, MaxContentWidth, Spacing, type ThemeColors } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { Anniversary69Banner, ThemeVerseCard } from '@/components/anniversary-69';
-import { THEME_VERSE, isAnniversaryActive } from '@/constants/anniversary';
+import { ChristmasBanner } from '@/components/christmas';
+import { THEME_VERSE } from '@/constants/anniversary';
+import { NATAL_VERSE, getSeason } from '@/constants/seasons';
 import aaBible from '../../assets/jsons/biblia/aa.json';
 import acfBible from '../../assets/jsons/biblia/acf.json';
 import nviBible from '../../assets/jsons/biblia/nvi.json';
@@ -118,12 +120,15 @@ function BibleReader({ initialBook, initialChapter }: { initialBook?: number; in
   const [selectedVerses, setSelectedVerses] = useState<number[]>([]);
 
   const bible = BIBLE_DATA[version];
-  // 69 anos: 2 Coríntios 8:11 na versão escolhida (some depois de 31/12/2026).
+  // Versículo tema da temporada na versão escolhida: 2 Coríntios 8:11 nos 69 anos,
+  // João 3:16 no Natal (constants/seasons.ts). Fora das temporadas, nada.
+  const season = getSeason();
+  const seasonVerse = season === 'aniversario' ? THEME_VERSE : season === 'natal' ? NATAL_VERSE : null;
   const themeVerse = useMemo(() => {
-    if (!isAnniversaryActive()) return null;
-    const book = bible.find((item) => item.abbrev === THEME_VERSE.bookAbbrev);
-    return book?.chapters[THEME_VERSE.chapterIndex]?.[THEME_VERSE.verseIndex] ?? null;
-  }, [bible]);
+    if (!seasonVerse) return null;
+    const book = bible.find((item) => item.abbrev === seasonVerse.bookAbbrev);
+    return book?.chapters[seasonVerse.chapterIndex]?.[seasonVerse.verseIndex] ?? null;
+  }, [bible, seasonVerse]);
   const selectedBook = bible[bookIndex];
   const selectedChapter = selectedBook.chapters[chapterIndex] ?? [];
   const stepIndex = STEPS.findIndex((item) => item.key === step);
@@ -401,6 +406,7 @@ function BibleReader({ initialBook, initialChapter }: { initialBook?: number; in
             )}
 
             <Anniversary69Banner />
+            <ChristmasBanner />
 
             {versionSelector}
 
@@ -425,6 +431,7 @@ function BibleReader({ initialBook, initialChapter }: { initialBook?: number; in
         )}
 
         {step === 'book' && <Anniversary69Banner />}
+        {step === 'book' && <ChristmasBanner />}
 
         {step === 'book' && (
           <View style={styles.bookGrid}>
@@ -469,7 +476,13 @@ function BibleReader({ initialBook, initialChapter }: { initialBook?: number; in
 
         {step === 'reader' && (
           <>
-            {themeVerse ? <ThemeVerseCard text={themeVerse} reference={THEME_VERSE.ref} /> : null}
+            {themeVerse && seasonVerse ? (
+              <ThemeVerseCard
+                text={themeVerse}
+                reference={seasonVerse.ref}
+                kicker={season === 'natal' ? 'VERSÍCULO DE NATAL' : undefined}
+              />
+            ) : null}
 
             {versionSelector}
 
