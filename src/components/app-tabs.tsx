@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppBannerAd } from '@/components/banner-ad';
 import { ThemeToggleButton } from '@/components/theme-toggle-button';
-import { BrandFonts, MaxContentWidth, Radii, Spacing, type ThemeColors } from '@/constants/theme';
+import { BrandFonts, MaxContentWidth, Palette, Radii, Spacing, type ThemeColors } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type NavItem = {
@@ -95,7 +95,7 @@ function buildStyles(
       gap: Spacing.half,
     },
     navButtonPressed: {
-      backgroundColor: 'rgba(245,184,28,0.16)',
+      backgroundColor: `${Palette.gold500}29`,
     },
     navIcon: {
       fontSize: 20,

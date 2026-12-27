@@ -7,6 +7,11 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+import { isNewYearSeason } from '@/constants/seasons';
+
+// No Ano Novo (26/12 a 10/01) os detalhes dourados do app ficam prata.
+const SILVER_SEASON = isNewYearSeason();
+
 // Design tokens Bíblia SIBB — tema 69 anos (fonte única de verdade).
 // Ver GUIA_TEMA_69ANOS_Biblia_SIBB.md, seção 2. Sempre hex de 6 dígitos:
 // várias telas concatenam transparência (`${cor}18`).
@@ -15,9 +20,9 @@ export const Palette = {
   navy800: '#0B1838',
   navy700: '#13265A',
   royal500: '#2A5BD7',
-  gold500: '#F5B81C',
-  gold300: '#FFD86B',
-  gold700: '#A8740A',
+  gold500: SILVER_SEASON ? '#C9CFD8' : '#F5B81C',
+  gold300: SILVER_SEASON ? '#E6E9EE' : '#FFD86B',
+  gold700: SILVER_SEASON ? '#5B6576' : '#A8740A',
   wine700: '#7A1F2B',
   wine900: '#4D0F19',
   wineOnDark: '#C9485A',
