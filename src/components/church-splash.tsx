@@ -10,7 +10,7 @@ import { Palette } from '@/constants/theme';
 // depois de 31/12/2026 (constants/anniversary.ts): aí só esconde o splash
 // nativo. Para voltar à foto da fachada, restaure a versão anterior deste
 // arquivo (git log) e a cor do expo-splash-screen no app.json.
-// Agora vale para as temporadas (69 anos / Natal), ver constants/seasons.ts.
+// Agora vale para as temporadas (69 anos / Natal / Ano Novo), ver constants/seasons.ts.
 const SPLASHES = {
   aniversario: {
     tall: require('@/assets/images/splash-69-1440x3120.png'),
@@ -21,6 +21,11 @@ const SPLASHES = {
     tall: require('@/assets/images/splash-natal-1440x3120.jpg'),
     wide: require('@/assets/images/splash-natal-1080x1920.jpg'),
     label: 'Bíblia SIBB — Feliz Natal',
+  },
+  anonovo: {
+    tall: require('@/assets/images/splash-anonovo-1440x3120.jpg'),
+    wide: require('@/assets/images/splash-anonovo-1080x1920.jpg'),
+    label: 'Bíblia SIBB — Feliz Ano Novo',
   },
 } as const;
 

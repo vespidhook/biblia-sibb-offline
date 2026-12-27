@@ -4,7 +4,7 @@
     "slug": "biblia-sibb-offline",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon-natal/icon.png",
+    "icon": "./assets/images/icon-anonovo/icon.png",
     "scheme": "bibliasibboffline",
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -16,10 +16,10 @@
       "permissions": [
         "com.google.android.gms.permission.AD_ID"
       ],
-      "icon": "./assets/images/icon-natal/icon.png",
+      "icon": "./assets/images/icon-anonovo/icon.png",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/icon-natal/adaptive-foreground.png",
-        "backgroundImage": "./assets/images/icon-natal/adaptive-background.png"
+        "foregroundImage": "./assets/images/icon-anonovo/adaptive-foreground.png",
+        "backgroundImage": "./assets/images/icon-anonovo/adaptive-background.png"
       },
       "predictiveBackGestureEnabled": false
     },

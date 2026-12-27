@@ -18,6 +18,7 @@ import { TextSizeControls } from '@/components/text-size-controls';
 import { ThemeToggleButton } from '@/components/theme-toggle-button';
 import { BrandFonts, Gradients, MaxContentWidth, Palette, Radii, Spacing, type ThemeColors } from '@/constants/theme';
 import { ChristmasSeal } from '@/components/christmas';
+import { NewYearSeal } from '@/components/new-year';
 import { getSeason } from '@/constants/seasons';
 import { useAdsConsent } from '@/contexts/ads-consent';
 import { useThemePreference } from '@/contexts/theme-preference';
@@ -84,6 +85,7 @@ export default function HomeScreen() {
             </Text>
             {getSeason() === 'aniversario' ? <Anniversary69Seal /> : null}
             {getSeason() === 'natal' ? <ChristmasSeal /> : null}
+            {getSeason() === 'anonovo' ? <NewYearSeal /> : null}
           </View>
 
           <View style={styles.card}>
